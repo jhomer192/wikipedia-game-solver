@@ -16,7 +16,7 @@ A greedy walk wanders. When the top few scores are flat, or when it notices it's
 
 ### Shortest
 
-A bidirectional breadth-first search instead: outgoing links forward from the start, backlinks backward from the end, one level at a time, always expanding the smaller frontier, stopping when the two meet. What it returns really is the shortest path, provided one exists inside the depth cap (2 to 6 hops, default 4). Wikipedia's link graph is big enough that this costs a lot of API calls, so each level's frontier is capped at 600 nodes.
+A bidirectional breadth-first search instead: outgoing links forward from the start, backlinks backward from the end, one level at a time, always expanding the smaller frontier, stopping when the two meet. What it returns is the shortest path among the pages it looked at, within the depth cap (2 to 6 hops, default 4). Wikipedia's link graph is big enough that this costs a lot of API calls, so it reads at most 500 links per page and caps each level's frontier at 600 nodes. That means a shorter route can occasionally slip past it.
 
 ## What you see while it runs
 

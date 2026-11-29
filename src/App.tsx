@@ -266,9 +266,9 @@ export default function App() {
                 Wikipedia Game
               </a>
               {' '}challenges you to navigate from one article to another using only the hyperlinks
-              inside each page. This tool automates that search with a text-similarity heuristic
-              (TF-IDF + cosine similarity) that scores each outgoing link against the target and
-              greedily follows the best one.
+              inside each page. This tool plays it for you. Greedy mode follows whichever link reads most
+              like the target (TF-IDF + cosine similarity). Shortest-path mode searches from both
+              ends until they meet, looking for the fewest clicks.
             </p>
           </div>
           <ThemePicker />
@@ -432,7 +432,7 @@ export default function App() {
               type="button"
               disabled={running}
               onClick={() => setMode('shortest')}
-              title="Bidirectional BFS - finds the true shortest path within the depth cap"
+              title="Bidirectional BFS - fewest clicks among the pages it checks, within the max-hops setting"
               className={`px-3 py-1.5 transition-colors ${
                 mode === 'shortest'
                   ? 'bg-accent/20 text-accent'
@@ -513,9 +513,9 @@ export default function App() {
           ) : (
             <>
               <span className="font-semibold text-text">Shortest-path mode:</span> bidirectional BFS
-              over the Wikipedia link graph. Guarantees the shortest path it finds is truly
-              shortest, but is limited to the max-hops depth cap. Can be slow or rate-limited on
-              popular hub pages -- try narrowing to specific starts/ends.
+              over the Wikipedia link graph. Finds the fewest clicks among the pages it checks, within
+              the max-hops setting. Can be slow or rate-limited on popular hub pages, so try more
+              specific start and end articles.
             </>
           )}
         </p>
@@ -603,9 +603,10 @@ export default function App() {
             <span className="font-semibold text-text">Shortest path.</span> Runs a bidirectional
             breadth-first search over the Wikipedia link graph -- expanding outgoing links forward
             from the start and backlinks backward from the end, one level at a time, until the two
-            frontiers meet. The path it reports is guaranteed to be the shortest <em>within</em>{' '}
-            the configured max-hops depth cap. Heavier on API calls, so rate-limit-friendly caps
-            apply.
+            frontiers meet. The path it reports is the shortest among the pages it explored. To stay
+            friendly to Wikipedia&apos;s API it reads at most 500 links per page and 600 pages per
+            level, and stops at the max-hops setting, so a shorter route can occasionally slip
+            past it.
           </p>
         </div>
       </section>
