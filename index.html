@@ -5,16 +5,16 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="Jack Homer" />
-    <title>Wikipedia Game Solver – Find Link Paths · Jack Homer</title>
-    <meta property="og:title" content="Wikipedia Game Solver – Find Link Paths · Jack Homer" />
-    <meta property="og:description" content="Find paths between Wikipedia articles by following their links. Try a fast greedy search or a broader search for shorter routes, plus daily challenges." />
+    <title>Wikipedia Game Solver: Shortest Path Between Articles</title>
+    <meta property="og:title" content="Wikipedia Game Solver: Shortest Path Between Articles · Jack Homer" />
+    <meta property="og:description" content="Search for the shortest chain of links between two Wikipedia articles, or take a quick greedy route. Free, runs in your browser, with a daily challenge." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://jackhomer.com/wikipedia-game-solver/" />
     <meta property="og:site_name" content="Jack Homer" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Wikipedia Game Solver", "url": "https://jackhomer.com/wikipedia-game-solver/", "description": "Find paths between Wikipedia articles by following their links. Try a fast greedy search or a broader search for shorter routes, plus daily challenges.", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "author": {"@type": "Person", "@id": "https://jackhomer.com/#jack", "name": "Jack Homer", "url": "https://jackhomer.com"}, "isPartOf": {"@type": "WebSite", "@id": "https://jackhomer.com/#site", "name": "Jack Homer", "url": "https://jackhomer.com"}, "sameAs": "https://github.com/jhomer192/wikipedia-game-solver"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Wikipedia Game Solver", "url": "https://jackhomer.com/wikipedia-game-solver/", "description": "Search for the shortest chain of links between two Wikipedia articles, or take a quick greedy route. Free, runs in your browser, with a daily challenge.", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "author": {"@type": "Person", "@id": "https://jackhomer.com/#jack", "name": "Jack Homer", "url": "https://jackhomer.com"}, "isPartOf": {"@type": "WebSite", "@id": "https://jackhomer.com/#site", "name": "Jack Homer", "url": "https://jackhomer.com"}, "sameAs": "https://github.com/jhomer192/wikipedia-game-solver"}</script>
     <link rel="canonical" href="https://jackhomer.com/wikipedia-game-solver/" />
-    <meta name="description" content="Find paths between Wikipedia articles by following their links. Try a fast greedy search or a broader search for shorter routes, plus daily challenges." />
+    <meta name="description" content="Search for the shortest chain of links between two Wikipedia articles, or take a quick greedy route. Free, runs in your browser, with a daily challenge." />
     <link rel="preconnect" href="https://en.wikipedia.org" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,9 +39,9 @@
   <body>
     <div id="root"></div>
     <section class="app-guide" aria-labelledby="app-guide-heading">
-      <h2 id="app-guide-heading">Find a path between Wikipedia articles</h2>
+      <h2 id="app-guide-heading">Find the shortest path between two Wikipedia articles</h2>
       <p>Wikipedia Game Solver searches for a chain of article links from a starting page to a target page. Use it to explore Wikipedia connections or compare routes for the Wikipedia game.</p>
-      <p>Enter a start and target article, choose a search mode, and run the solver. Greedy mode follows promising links quickly; shortest-path mode searches more broadly within its depth and search limits. You can inspect the route and the search trace as it runs.</p>
+      <p>Enter a start and target article, choose a search mode, and run the solver. Greedy mode follows promising links quickly. Shortest-path mode searches from both ends, forward from the start and backward from the target, until the two searches meet. It returns the shortest route among the pages it explores, up to four hops by default (you can set 2 to 6). You can inspect the route and the search trace as it runs.</p>
       <p>Greedy routes are not guaranteed to be shortest. Search limits and Wikipedia API availability can prevent either mode from finding a route. The solver runs in your browser and requires an internet connection.</p>
       <p>Built by <a href="https://jackhomer.com/">Jack Homer</a>. <a href="https://jackhomer.com/projects/wikipedia-game-solver/">Read the Wikipedia Game Solver project write-up</a>.</p>
       <noscript><p>Enable JavaScript to use the interactive app.</p></noscript>
